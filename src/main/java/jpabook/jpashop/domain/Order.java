@@ -70,9 +70,9 @@ public class Order {
         if (delivery.getStatus() == DeliveryStatus.COMP) {
             throw new IllegalStateException("이미 배송 완료된 상품은 취소가 불가능합니다.");
         }
-        this.setStatus(OrderStatus.CANCEL);
-        for (OrderItem orderItem : orderItems) {
-            orderItem.cancel();
+        this.setStatus(OrderStatus.CANCEL); // 상태를 CANCEL로 변경 -> dirty checking으로 인해 Order에 대해서 update 쿼리 발생
+        for (OrderItem orderItem : orderItems) { // 재고수량 원복
+            orderItem.cancel(); // -> dirty checking으로 인해 Item에 대해서 update 쿼리 발생(반복문이므로 각각의 Item에 대해서 각각의 update 쿼리 발생)
         }
     }
 
