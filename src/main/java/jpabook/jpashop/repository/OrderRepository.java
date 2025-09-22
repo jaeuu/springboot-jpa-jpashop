@@ -44,7 +44,7 @@ public class OrderRepository {
                 jpql += " where";
                 isFirstCondition = false;
             } else {
-                jpql += " m.name like :name";
+                jpql += " and";
             }
             jpql += " m.name like :name";
         }

@@ -1,5 +1,6 @@
 package jpabook.jpashop.repository;
 
+import jpabook.jpashop.domain.OrderStatus;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,5 +9,5 @@ public class OrderSearch {
 
     private String memberName;
 
-    private String orderStatus; // 주문 상태
+    private OrderStatus orderStatus; // 주문 상태
 }
